@@ -94,7 +94,7 @@ jobs:
       # anders een kapotte uitrol. Dus: image eerst lokaal laden, echt starten en
       # bevragen. De push hieronder komt daarna uit dezelfde cache en kost niets.
       - name: Image bouwen voor de rookproef
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           load: true
@@ -127,7 +127,7 @@ jobs:
           docker logs ctrltab-ci
           docker rm -f ctrltab-ci
       - name: Bouwen en pushen
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           push: ${{ github.event_name != 'pull_request' }}
