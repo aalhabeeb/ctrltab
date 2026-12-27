@@ -13,7 +13,7 @@
 # pod-start in een kale node-image zonder compiler, en klapte zodra de node-major
 # omhoog ging (Renovate-PR #287, ~21 uur downtime).
 
-FROM node:24-alpine AS deps
+FROM node:26-alpine AS deps
 
 RUN apk add --no-cache python3 make g++
 
@@ -26,7 +26,7 @@ RUN npm ci --omit=dev
 # hier stuk dan pas bij de eerste request in productie.
 RUN node -e "const D=require('better-sqlite3'); const db=new D(':memory:'); db.exec('create table t(a)'); db.prepare('insert into t values (?)').run(1); require('bcrypt'); console.log('native modules OK op ' + process.version);"
 
-FROM node:24-alpine AS runtime
+FROM node:26-alpine AS runtime
 
 ENV NODE_ENV=production \
     DB_PATH=/app/data/ctrltab.db \
